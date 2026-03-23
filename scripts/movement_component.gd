@@ -6,9 +6,6 @@ extends Node
 @export var deceleration: float = 1000.0  # pixels per second^2
 @export var input_component: InputComponent
 
-# Optional RayCast2D for floor detection when used with Node2D
-@export var floor_detector: RayCast2D
-
 var body: Node2D
 var is_character_body: bool = false
 var velocity: Vector2 = Vector2.ZERO
@@ -43,6 +40,16 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, target_speed, accel * delta)
 		body.position.x += velocity.x * delta
 
+func snap_to_floor(on_floor: bool, floor: Node2D) -> void:
+	# For Node2D with a floor detector, snap to floor if close
+	if on_floor:
+		if floor != null:
+			var y_collider_pos = floor.global_position.y
+			var y_pos = body.global_position.y
+			var snap_distance = max_velocity.y * get_physics_process_delta_time()
+			if abs(y_pos - y_collider_pos) < snap_distance:
+				body.position.y = y_collider_pos - body.scale.y * 10
+
 func _on_move_input(direction: float) -> void:
 	input_dir = direction
 
@@ -51,19 +58,11 @@ func _on_jump_pressed() -> void:
 
 	if is_character_body:
 		can_jump = body.is_on_floor()
-	elif floor_detector != null:
-		can_jump = floor_detector.is_colliding()
-		# For Node2D with a floor detector, snap to floor if close
-		if can_jump:
-			var collider = floor_detector.get_collider()
-			if collider != null:
-				var y_collider_pos = collider.global_position.y
-				var y_pos = body.global_position.y
-				var snap_distance = max_velocity.y * get_physics_process_delta_time()
-				if abs(y_pos - y_collider_pos) < snap_distance:
-					body.position.y = y_collider_pos - body.scale.y * 10
-
+	else:
+		can_jump = input_component.on_floor
+	
 	if can_jump:
-		body.velocity.y = -max_velocity.y
 		if not is_character_body:
 			body.position.y -= max_velocity.y * get_physics_process_delta_time()
+		else:
+			body.velocity.y = -max_velocity.y

@@ -1,23 +1,27 @@
-class_name GravityComponent extends Node
+class_name GravityComponent
+extends Node
 
-@export var floor_detector: RayCast2D
+@export var input_component: InputComponent
 @export_group("Settings")
-@export var gravity: float
+@export var gravity: float = 980.0
 
 var body: Node2D
 var is_character_body: bool
-var floor_detector_exists: bool
+var velocity: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	body = get_parent()
 	is_character_body = body is CharacterBody2D
-	floor_detector_exists = floor_detector != null
 
 func _physics_process(delta: float) -> void:
 	if is_character_body:
 		body.velocity.y += gravity * delta
 	else:
-		if floor_detector_exists and not floor_detector.is_colliding():
-			print(floor_detector.is_colliding())
-			body.position.y += gravity * get_physics_process_delta_time()
-		
+		# Apply gravity as acceleration
+		if not input_component.on_floor:
+			velocity.y += gravity * delta
+		else:
+			velocity.y = 0.0
+
+		# Integrate velocity into position
+		body.position += velocity * delta

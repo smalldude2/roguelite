@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dchb0806wgim4" path="res://scripts/gravity_component.gd" id="1_md0e3"]
 [ext_resource type="Script" uid="uid://bxf7ei1yayybe" path="res://scenes/enemy.gd" id="1_xwavj"]
 [ext_resource type="Script" uid="uid://dimuhbsd7wp2n" path="res://scripts/pathfinding_component.gd" id="2_path"]
-[ext_resource type="Script" uid="uid://ynx7arququ05" path="res://scripts/movement_component.gd" id="5_c4w8v"]
 [ext_resource type="Script" uid="uid://dnvpblmayeh31" path="res://scripts/input_component.gd" id="5_xwavj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
@@ -31,24 +30,19 @@ scale = Vector2(0.469, 0.5)
 texture = ExtResource("1_3vyb7")
 centered = false
 
-[node name="GravityComponent" type="Node" parent="." unique_id=2060786831]
+[node name="GravityComponent" type="Node" parent="." unique_id=2060786831 node_paths=PackedStringArray("input_component")]
 script = ExtResource("1_md0e3")
+input_component = NodePath("../InputComponent")
 gravity = 1000.0
 metadata/_custom_type_script = "uid://dchb0806wgim4"
 
-[node name="MovementComponent" type="Node" parent="." unique_id=1846329762 node_paths=PackedStringArray("input_component")]
-script = ExtResource("5_c4w8v")
-max_velocity = Vector2(150, 400)
-input_component = NodePath("../InputComponent")
-metadata/_custom_type_script = "uid://ynx7arququ05"
-
-[node name="InputComponent" type="Node" parent="." unique_id=2091506322 node_paths=PackedStringArray("pathfinding_component")]
+[node name="InputComponent" type="Node" parent="." unique_id=2091506322]
 script = ExtResource("5_xwavj")
-pathfinding_component = NodePath("../PathfindingComponent")
 metadata/_custom_type_script = "uid://dnvpblmayeh31"
 
-[node name="PathfindingComponent" type="Node" parent="." unique_id=839684874 node_paths=PackedStringArray("navigation_agent")]
+[node name="PathfindingComponent" type="Node" parent="." unique_id=839684874 node_paths=PackedStringArray("input_component", "navigation_agent")]
 script = ExtResource("2_path")
+input_component = NodePath("../InputComponent")
 navigation_agent = NodePath("../NavigationAgent2D")
 reaction_delay = 0.3
 metadata/_custom_type_script = "uid://dimuhbsd7wp2n"
