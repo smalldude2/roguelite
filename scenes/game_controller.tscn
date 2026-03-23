@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://j0y8vhd36t71"]
+
+[ext_resource type="PackedScene" uid="uid://bjlmikrv2rnd2" path="res://scenes/player.tscn" id="1_vq0e2"]
+[ext_resource type="PackedScene" uid="uid://bbno7mesm0fky" path="res://scenes/tile_map.tscn" id="3_rc0pn"]
+[ext_resource type="PackedScene" uid="uid://grsmwjedphb" path="res://scenes/enemy.tscn" id="3_ts4rt"]
+[ext_resource type="PackedScene" uid="uid://b5xyx8pgibxo0" path="res://scenes/testobject.tscn" id="4_rc0pn"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ts4rt"]
+vertices = PackedVector2Array(135, 10, -156.25, 10, -156.72656, -9.03125, 135, -9.9609375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-166, 20, -167, -19, 145, -20, 145, 20)])
+
+[node name="Game Controller" type="Node2D" unique_id=75694340]
+
+[node name="GUI" type="Node2D" parent="." unique_id=795257673]
+
+[node name="World" type="Node2D" parent="." unique_id=571390096]
+
+[node name="Player" parent="World" unique_id=854855725 instance=ExtResource("1_vq0e2")]
+
+[node name="Enemy" parent="World" unique_id=854855726 instance=ExtResource("3_ts4rt")]
+position = Vector2(108, 0)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="World" unique_id=1865313666]
+navigation_polygon = SubResource("NavigationPolygon_ts4rt")
+
+[node name="Level" parent="World" unique_id=1410261427 instance=ExtResource("3_rc0pn")]
+tile_map_data = PackedByteArray("AAD1/wAAAAABAAAAAAD1/wEAAAABAAMAAAD2/wAAAAABAAAAAAD2/wEAAAABAAMAAAD3/wAAAAABAAAAAAD3/wEAAAABAAMAAAD4/wAAAAABAAAAAAD4/wEAAAABAAMAAAD5/wAAAAABAAAAAAD5/wEAAAABAAMAAAD6/wAAAAABAAAAAAD6/wEAAAABAAMAAAD7/wAAAAABAAAAAAD7/wEAAAABAAMAAAD8/wAAAAABAAAAAAD8/wEAAAABAAMAAAD9/wAAAAABAAAAAAD9/wEAAAABAAMAAAD+/wAAAAABAAAAAAD+/wEAAAABAAMAAAD//wAAAAABAAAAAAD//wEAAAABAAMAAAAAAAAAAAABAAAAAAAAAAEAAAABAAMAAAABAAAAAAABAAAAAAABAAEAAAABAAMAAAACAAAAAAABAAAAAAACAAEAAAABAAMAAAADAAAAAAABAAAAAAADAAEAAAABAAMAAAAEAAAAAAABAAAAAAAEAAEAAAABAAMAAAAFAAAAAAABAAAAAAAFAAEAAAABAAMAAAAGAAAAAAABAAAAAAAGAAEAAAABAAMAAAAHAAAAAAABAAAAAAAHAAEAAAABAAMAAAAIAAAAAAABAAAAAAAIAAEAAAABAAMAAAAJAAAAAAACAAAAAAAJAAEAAAACAAMAAAA=")
+
+[node name="Area2D" parent="World" unique_id=2023921333 instance=ExtResource("4_rc0pn")]
+position = Vector2(20, 0)

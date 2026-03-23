@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bjlmikrv2rnd2"]
+
+[ext_resource type="Texture2D" uid="uid://bgh0l3grx5fk3" path="res://assets/bean.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://q5d5lld4b72g" path="res://scenes/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://dchb0806wgim4" path="res://scripts/gravity_component.gd" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://dnvpblmayeh31" path="res://scripts/input_component.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://ynx7arququ05" path="res://scripts/movement_component.gd" id="5_qlg0r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+
+[node name="Player" type="CharacterBody2D" unique_id=854855725 node_paths=PackedStringArray("gravity_component", "input_component", "movement_component")]
+script = ExtResource("1_qhqgy")
+gravity_component = NodePath("GravityComponent")
+input_component = NodePath("InputComponent")
+movement_component = NodePath("MovementComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=270266425]
+shape = SubResource("CircleShape2D_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1590380998]
+texture = ExtResource("1_3vyb7")
+
+[node name="GravityComponent" type="Node" parent="." unique_id=2085952412]
+script = ExtResource("3_dqkch")
+gravity = 1000.0
+metadata/_custom_type_script = "uid://dchb0806wgim4"
+
+[node name="InputComponent" type="Node" parent="." unique_id=1490997073]
+script = ExtResource("4_dqkch")
+metadata/_custom_type_script = "uid://dnvpblmayeh31"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=2050009221]
+script = ExtResource("5_qlg0r")
+metadata/_custom_type_script = "uid://ynx7arququ05"

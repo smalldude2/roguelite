@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bjlmikrv2rnd2"]
+
+[ext_resource type="Texture2D" uid="uid://bgh0l3grx5fk3" path="res://assets/player/bean.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://q5d5lld4b72g" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://dchb0806wgim4" path="res://scripts/gravity_component.gd" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://dnvpblmayeh31" path="res://scripts/input_component.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://ynx7arququ05" path="res://scripts/movement_component.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://dqrvo0e2encse" path="res://scripts/health_component.gd" id="6_tuyoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(6, 12.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=854855725 node_paths=PackedStringArray("health_component") groups=["players"]]
+collision_mask = 8
+script = ExtResource("1_qhqgy")
+health_component = NodePath("HealthComponent")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1963986489]
+zoom = Vector2(5, 5)
+position_smoothing_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=270266425]
+position = Vector2(0, 0.25)
+shape = SubResource("RectangleShape2D_tuyoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1590380998]
+position = Vector2(-9.536743e-07, 0)
+scale = Vector2(0.46875, 0.5)
+texture = ExtResource("1_3vyb7")
+
+[node name="GravityComponent" type="Node" parent="." unique_id=2085952412]
+script = ExtResource("3_dqkch")
+gravity = 1000.0
+metadata/_custom_type_script = "uid://dchb0806wgim4"
+
+[node name="InputComponent" type="Node" parent="." unique_id=1490997073]
+script = ExtResource("4_dqkch")
+metadata/_custom_type_script = "uid://dnvpblmayeh31"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=2050009221 node_paths=PackedStringArray("input_component")]
+script = ExtResource("5_qlg0r")
+max_velocity = Vector2(200, 250)
+input_component = NodePath("../InputComponent")
+metadata/_custom_type_script = "uid://ynx7arququ05"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1903290825]
+script = ExtResource("6_tuyoq")
+metadata/_custom_type_script = "uid://dqrvo0e2encse"
